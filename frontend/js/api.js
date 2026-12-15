@@ -1,7 +1,7 @@
 /* ============================================================================
    SMART CANTEEN - Centralized REST API & Session Utility
    ============================================================================ */
-const API_BASE_URL = 'http://localhost:8081/api';
+const API_BASE_URL = 'https://smartcanteen-wvir.onrender.com';
 
 const AuthStore = {
     saveSession(authResponse) {
