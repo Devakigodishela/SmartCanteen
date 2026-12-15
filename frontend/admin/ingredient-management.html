@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingredient & Preparation Management | Smart Canteen</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div class="admin-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">SC</span>
+                <span>Canteen Admin</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html">Dashboard</a>
+                <a href="kitchen-orders.html">Kitchen Order Queue</a>
+                <a href="menu-management.html">Menu & Availability</a>
+                <a href="ingredient-management.html" class="active">Ingredients & Prep</a>
+                <a href="waste-management.html">Leftover & Waste</a>
+                <a href="daily-reports.html">Daily Reports</a>
+            </nav>
+            <div style="padding-top:1rem; border-top:1px solid var(--border-color);">
+                <div id="adminNameDisplay" style="font-size:0.88rem; font-weight:600; margin-bottom:0.6rem;"></div>
+                <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="AuthStore.logout('admin-login.html')">Logout</button>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="page-header">
+                <div>
+                    <h1>Ingredient Inventory & Auto-Deduction</h1>
+                    <p>Manage raw materials, link recipes per serving, and log kitchen preparation batches.</p>
+                </div>
+            </div>
+
+            <div id="ingAlert" class="alert"></div>
+
+            <div class="two-col-grid">
+                <!-- 1. Record Food Preparation (Auto-Deducts Ingredients) -->
+                <div class="card" style="border-color: var(--accent-amber);">
+                    <h3 style="margin-bottom:0.4rem; color:var(--accent-amber);">Record Food Preparation Batch</h3>
+                    <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:1rem;">
+                        Automatically deducts mapped recipe ingredients from stock.
+                    </p>
+                    <form id="foodPrepForm">
+                        <div class="form-group">
+                            <label for="prepFoodSelect">Food Item Prepared</label>
+                            <select id="prepFoodSelect" class="form-control" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="prepBatchQty">Batch Quantity Prepared (Servings)</label>
+                            <input type="number" min="1" id="prepBatchQty" class="form-control" placeholder="e.g., 30" required>
+                        </div>
+                        <div class="form-group">
+                            <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                                <input type="checkbox" id="prepSyncMenu" checked>
+                                <span>Also add prepared quantity to live Student Menu stock</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">Log Preparation & Auto-Deduct Stock</button>
+                    </form>
+                </div>
+
+                <!-- 2. Add / Update Raw Ingredient -->
+                <div class="card">
+                    <h3 style="margin-bottom:1rem;">Add / Restock Raw Ingredient</h3>
+                    <form id="ingredientForm">
+                        <input type="hidden" id="editIngId">
+                        <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:0.75rem;">
+                            <div class="form-group">
+                                <label for="ingName">Ingredient Name</label>
+                                <input type="text" id="ingName" class="form-control" placeholder="e.g., Basmati Rice" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="ingUnit">Unit</label>
+                                <select id="ingUnit" class="form-control">
+                                    <option value="kg">kg</option>
+                                    <option value="liters">liters</option>
+                                    <option value="pcs">pcs</option>
+                                    <option value="grams">grams</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+                            <div class="form-group">
+                                <label for="ingStock">Current Stock</label>
+                                <input type="number" step="0.001" min="0" id="ingStock" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="ingThreshold">Low-Stock Alert Threshold</label>
+                                <input type="number" step="0.001" min="0" id="ingThreshold" class="form-control" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-secondary" style="width:100%;">Save Ingredient</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="two-col-grid">
+                <!-- 3. Recipe Mapping -->
+                <div class="card">
+                    <h3 style="margin-bottom:0.4rem;">Link Recipe Ingredient (Per 1 Serving)</h3>
+                    <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:1rem;">
+                        Define how much of an ingredient 1 serving consumes.
+                    </p>
+                    <form id="recipeMapForm">
+                        <div class="form-group">
+                            <label for="recipeFoodSelect">Food Item</label>
+                            <select id="recipeFoodSelect" class="form-control"></select>
+                        </div>
+                        <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:0.75rem;">
+                            <div class="form-group">
+                                <label for="recipeIngSelect">Ingredient</label>
+                                <select id="recipeIngSelect" class="form-control"></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="recipeQtyReq">Qty per Serving</label>
+                                <input type="number" step="0.001" min="0.001" id="recipeQtyReq" class="form-control" placeholder="0.150" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-secondary" style="width:100%;">Save Recipe Mapping</button>
+                    </form>
+                </div>
+
+                <!-- 4. Manual Stock Deduction -->
+                <div class="card">
+                    <h3 style="margin-bottom:0.4rem;">Manual Ingredient Usage / Adjustment</h3>
+                    <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:1rem;">
+                        Record extra kitchen consumption or spoilage directly.
+                    </p>
+                    <form id="manualUsageForm">
+                        <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:0.75rem;">
+                            <div class="form-group">
+                                <label for="usageIngSelect">Ingredient</label>
+                                <select id="usageIngSelect" class="form-control"></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="usageQty">Quantity Used</label>
+                                <input type="number" step="0.001" min="0.001" id="usageQty" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="usageRemarks">Remarks</label>
+                            <input type="text" id="usageRemarks" class="form-control" placeholder="e.g., Extra gravy batch">
+                        </div>
+                        <button type="submit" class="btn btn-secondary" style="width:100%;">Deduct Stock</button>
+                    </form>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom:0.85rem;">Current Ingredient Stock</h3>
+            <div class="table-wrap" style="margin-bottom:2rem;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ingredient</th>
+                            <th>Available Stock</th>
+                            <th>Low-Stock Threshold</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ingredientsTableBody"></tbody>
+                </table>
+            </div>
+
+            <h3 style="margin-bottom:0.85rem;">Recent Stock Deduction Log</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Ingredient</th>
+                            <th>Deducted</th>
+                            <th>Source</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usageHistoryBody"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', initIngredientManagement);</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leftover & Food Waste | Smart Canteen</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div class="admin-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">SC</span>
+                <span>Canteen Admin</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html">Dashboard</a>
+                <a href="kitchen-orders.html">Kitchen Order Queue</a>
+                <a href="menu-management.html">Menu & Availability</a>
+                <a href="ingredient-management.html">Ingredients & Prep</a>
+                <a href="waste-management.html" class="active">Leftover & Waste</a>
+                <a href="daily-reports.html">Daily Reports</a>
+            </nav>
+            <div style="padding-top:1rem; border-top:1px solid var(--border-color);">
+                <div id="adminNameDisplay" style="font-size:0.88rem; font-weight:600; margin-bottom:0.6rem;"></div>
+                <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="AuthStore.logout('admin-login.html')">Logout</button>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="page-header">
+                <div>
+                    <h1>Leftover & Food Waste Management</h1>
+                    <p>Compare prepared quantities against sold quantities to track and minimize daily wastage.</p>
+                </div>
+            </div>
+
+            <div id="wasteAlert" class="alert"></div>
+
+            <div class="card" style="margin-bottom:2rem;">
+                <h3 style="margin-bottom:1rem;">Record End-of-Day Leftovers</h3>
+                <form id="wasteRecordForm">
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;">
+                        <div class="form-group">
+                            <label for="wasteFoodSelect">Food Item</label>
+                            <select id="wasteFoodSelect" class="form-control" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="wasteDateInput">Date</label>
+                            <input type="date" id="wasteDateInput" class="form-control" onchange="loadWasteRecords(this.value)" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="wastePreparedQty">Prepared Quantity</label>
+                            <input type="number" min="0" id="wastePreparedQty" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="wasteSoldQty">Sold Quantity</label>
+                            <input type="number" min="0" id="wasteSoldQty" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:0.5rem;">
+                        <div style="background:var(--bg-secondary); padding:0.75rem 1.1rem; border-radius:8px; border:1px solid var(--border-color);">
+                            Calculated Leftover: <strong id="calculatedLeftoverPreview" style="color:var(--accent-amber);">0 units</strong>
+                        </div>
+                        <div style="flex:1; min-width:220px;">
+                            <input type="text" id="wasteNotes" class="form-control" placeholder="Notes (e.g., Rainy afternoon reduced footfall)">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Waste Record</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Food Item</th>
+                            <th>Prepared Qty</th>
+                            <th>Sold Qty</th>
+                            <th>Leftover / Waste</th>
+                            <th>Waste %</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="wasteTableBody"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', initWasteManagement);</script>
+</body>
+</html>

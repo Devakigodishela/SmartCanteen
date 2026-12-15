@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Management | Smart Canteen</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div class="admin-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">SC</span>
+                <span>Canteen Admin</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html">Dashboard</a>
+                <a href="kitchen-orders.html">Kitchen Order Queue</a>
+                <a href="menu-management.html" class="active">Menu & Availability</a>
+                <a href="ingredient-management.html">Ingredients & Prep</a>
+                <a href="waste-management.html">Leftover & Waste</a>
+                <a href="daily-reports.html">Daily Reports</a>
+            </nav>
+            <div style="padding-top:1rem; border-top:1px solid var(--border-color);">
+                <div id="adminNameDisplay" style="font-size:0.88rem; font-weight:600; margin-bottom:0.6rem;"></div>
+                <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="AuthStore.logout('admin-login.html')">Logout</button>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="page-header">
+                <div>
+                    <h1>Menu & Availability Management</h1>
+                    <p>Add food items, update external image URLs, prices, and daily stock counts.</p>
+                </div>
+            </div>
+
+            <div id="menuMgmtAlert" class="alert"></div>
+
+            <div class="card" style="margin-bottom:2rem;">
+                <h3 id="foodFormTitle" style="margin-bottom:1.1rem;">Add New Food Item</h3>
+                <form id="foodItemForm">
+                    <input type="hidden" id="editFoodId">
+                    <div class="two-col-grid" style="margin-bottom:0;">
+                        <div>
+                            <div class="form-group">
+                                <label for="foodName">Food Item Name</label>
+                                <input type="text" id="foodName" class="form-control" placeholder="e.g., Paneer Tikka Wrap" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="foodCategory">Category</label>
+                                <select id="foodCategory" class="form-control" required></select>
+                            </div>
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                                <div class="form-group">
+                                    <label for="foodPrice">Price (₹)</label>
+                                    <input type="number" step="0.01" min="0" id="foodPrice" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="foodQty">Daily Available Quantity</label>
+                                    <input type="number" min="0" id="foodQty" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="form-group">
+                                <label for="foodImageUrl">External Food Image URL</label>
+                                <input type="url" id="foodImageUrl" class="form-control" placeholder="https://images.unsplash.com/..." required>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1rem;">
+                                <img id="imagePreviewBox" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80"
+                                     alt="Preview" style="width:72px; height:72px; border-radius:10px; object-fit:cover; border:1px solid var(--border-color);">
+                                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                                    <input type="checkbox" id="foodAvailable" checked>
+                                    <span>Mark Available on Student Menu</span>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label for="foodDescription">Short Description</label>
+                                <input type="text" id="foodDescription" class="form-control" maxlength="250" placeholder="Ingredients & serving details">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:0.75rem; margin-top:0.5rem;">
+                        <button type="submit" id="saveFoodBtn" class="btn btn-primary">Add Food Item</button>
+                        <button type="button" class="btn btn-secondary" onclick="resetFoodForm()">Clear Form</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Food Item</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Available Qty</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminMenuTableBody"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', initMenuManagement);</script>
+</body>
+</html>

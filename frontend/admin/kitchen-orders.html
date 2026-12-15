@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Order Queue | Smart Canteen</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div class="admin-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">SC</span>
+                <span>Canteen Admin</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html">Dashboard</a>
+                <a href="kitchen-orders.html" class="active">Kitchen Order Queue</a>
+                <a href="menu-management.html">Menu & Availability</a>
+                <a href="ingredient-management.html">Ingredients & Prep</a>
+                <a href="waste-management.html">Leftover & Waste</a>
+                <a href="daily-reports.html">Daily Reports</a>
+            </nav>
+            <div style="padding-top:1rem; border-top:1px solid var(--border-color);">
+                <div id="adminNameDisplay" style="font-size:0.88rem; font-weight:600; margin-bottom:0.6rem;"></div>
+                <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="AuthStore.logout('admin-login.html')">Logout</button>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="page-header">
+                <div>
+                    <h1>Kitchen Order Queue</h1>
+                    <p>Manage active student pre-orders and advance statuses in real time.</p>
+                </div>
+                <div style="display:flex; align-items:center; gap:1rem;">
+                    <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.9rem; cursor:pointer;">
+                        <input type="checkbox" id="showCollectedToggle" onchange="loadKitchenOrders()">
+                        Show Collected Orders
+                    </label>
+                    <button class="btn btn-secondary btn-sm" onclick="loadKitchenOrders()">Refresh Now</button>
+                </div>
+            </div>
+
+            <div id="kitchenAlert" class="alert"></div>
+            <section id="kitchenQueueGrid" class="queue-grid"></section>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', initKitchenQueue);</script>
+</body>
+</html>

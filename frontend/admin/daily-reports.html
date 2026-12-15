@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Sales & Waste Reports | Smart Canteen</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="admin-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">SC</span>
+                <span>Canteen Admin</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html">Dashboard</a>
+                <a href="kitchen-orders.html">Kitchen Order Queue</a>
+                <a href="menu-management.html">Menu & Availability</a>
+                <a href="ingredient-management.html">Ingredients & Prep</a>
+                <a href="waste-management.html">Leftover & Waste</a>
+                <a href="daily-reports.html" class="active">Daily Reports</a>
+            </nav>
+            <div style="padding-top:1rem; border-top:1px solid var(--border-color);">
+                <div id="adminNameDisplay" style="font-size:0.88rem; font-weight:600; margin-bottom:0.6rem;"></div>
+                <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="AuthStore.logout('admin-login.html')">Logout</button>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="page-header">
+                <div>
+                    <h1>Daily Sales & Waste Reports</h1>
+                    <p>Filter performance by date and export structured Excel spreadsheets.</p>
+                </div>
+                <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+                    <input type="date" id="reportDateFilter" class="form-control" style="width:auto;">
+                    <button class="btn btn-primary" onclick="exportReportToExcel()">Export to Excel (.xlsx)</button>
+                </div>
+            </div>
+
+            <div id="reportAlert" class="alert"></div>
+
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Orders</div>
+                    <div id="repTotalOrders" class="kpi-value kpi-blue">0</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Sales</div>
+                    <div id="repTotalSales" class="kpi-value kpi-emerald">₹0.00</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Prepared</div>
+                    <div id="repTotalPrepared" class="kpi-value">0</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Sold</div>
+                    <div id="repTotalSold" class="kpi-value kpi-amber">0</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Wastage</div>
+                    <div id="repTotalLeftover" class="kpi-value kpi-rose">0</div>
+                </div>
+            </section>
+
+            <div class="card" style="margin-bottom:2rem;">
+                <h3 style="margin-bottom:1rem;">Prepared vs. Sold vs. Leftover Comparison</h3>
+                <canvas id="salesVsWasteChart" height="110"></canvas>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Food Item</th>
+                            <th>Category</th>
+                            <th>Prepared Qty</th>
+                            <th>Sold Qty</th>
+                            <th>Leftover / Waste</th>
+                            <th>Food-Wise Sales</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportBreakdownBody"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', initDailyReports);</script>
+</body>
+</html>

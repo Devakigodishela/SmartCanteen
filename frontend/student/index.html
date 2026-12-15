@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Canteen | Campus Meal Pre-Order</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">SC</span>
+            <span>Smart Canteen</span>
+        </a>
+        <div class="nav-links">
+            <a href="../admin/admin-login.html">Staff / Admin Portal →</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="hero-grid">
+            <div>
+                <span class="hero-badge">Campus Dining • Zero Queue Pre-Ordering</span>
+                <h1 class="hero-title">Skip the Lunch Rush. <span>Pre-Order</span> Your Campus Meal.</h1>
+                <p style="color: var(--text-secondary); font-size: 1.05rem;">
+                    Sign in with your official college email ID to check real-time kitchen availability, reserve fresh meals, and collect with your instant digital token.
+                </p>
+
+                <div class="feature-pills">
+                    <div class="pill-box">
+                        <strong>Live Stock</strong>
+                        <span style="font-size:0.85rem; color:var(--text-secondary);">See exact servings remaining before ordering.</span>
+                    </div>
+                    <div class="pill-box">
+                        <strong>Instant Token</strong>
+                        <span style="font-size:0.85rem; color:var(--text-secondary);">Unique pickup code sent straight to kitchen.</span>
+                    </div>
+                    <div class="pill-box">
+                        <strong>Zero Food Waste</strong>
+                        <span style="font-size:0.85rem; color:var(--text-secondary);">Accurate demand helps our kitchen cook smarter.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="auth-tabs">
+                    <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Student Sign In</button>
+                    <button type="button" class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Create Account</button>
+                </div>
+
+                <div id="authAlert" class="alert"></div>
+
+                <!-- Login Form -->
+                <form id="studentLoginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">College Email ID</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="name@college.edu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to Canteen</button>
+                    <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.85rem; text-align:center;">
+                        Demo Student: <code>aarav.sharma@college.edu</code> / <code>student123</code>
+                    </p>
+                </form>
+
+                <!-- Register Form -->
+                <form id="studentRegisterForm" style="display:none;">
+                    <div class="form-group">
+                        <label for="regName">Full Name</label>
+                        <input type="text" id="regName" class="form-control" placeholder="e.g., Priya Nair" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Official College Email ID (.edu / .ac.in / .edu.in)</label>
+                        <input type="email" id="regEmail" class="form-control" placeholder="priya.nair@college.edu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Create Password (min. 6 characters)</label>
+                        <input type="password" id="regPassword" class="form-control" minlength="6" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Register with College ID</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>Smart Canteen • Campus Meal Pre-Order & Demand Management System</footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/student.js"></script>
+    <script>
+        function switchAuthTab(mode) {
+            document.getElementById('authAlert').style.display = 'none';
+            const isLogin = mode === 'login';
+            document.getElementById('tabLogin').classList.toggle('active', isLogin);
+            document.getElementById('tabRegister').classList.toggle('active', !isLogin);
+            document.getElementById('studentLoginForm').style.display = isLogin ? 'block' : 'none';
+            document.getElementById('studentRegisterForm').style.display = isLogin ? 'none' : 'block';
+        }
+        document.addEventListener('DOMContentLoaded', initAuthPage);
+    </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Smart Canteen</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="menu.html" class="brand">
+            <span class="brand-icon">SC</span>
+            <span>Smart Canteen</span>
+        </a>
+        <div class="nav-links">
+            <a href="menu.html" class="active">Menu</a>
+            <a href="cart.html">Cart <span class="cart-badge">0</span></a>
+            <a href="order-tracking.html">Track Order</a>
+            <a href="order-history.html">Order History</a>
+            <span style="color:var(--text-muted);">|</span>
+            <span id="studentNameDisplay" style="font-size:0.88rem; color:var(--accent-amber); font-weight:600;"></span>
+            <button class="btn btn-secondary btn-sm" onclick="AuthStore.logout('index.html')">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1>Today's Canteen Menu</h1>
+                <p>Select your items and pre-order ahead of peak break hours.</p>
+            </div>
+            <a href="cart.html" class="btn btn-primary">View Cart (<span class="cart-badge">0</span>) →</a>
+        </div>
+
+        <div id="menuAlert" class="alert"></div>
+
+        <div class="filter-bar">
+            <div id="categoryPills" class="category-pills"></div>
+            <div class="search-box">
+                <input type="text" id="menuSearchInput" class="form-control" placeholder="Search dosa, biryani, coffee...">
+            </div>
+        </div>
+
+        <section id="menuGrid" class="menu-grid">
+            <div class="card empty-state" style="grid-column: 1/-1;">Loading menu items...</div>
+        </section>
+    </main>
+
+    <footer>Smart Canteen • Freshly Prepared on Campus</footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/student.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', initMenuPage);</script>
+</body>
+</html>

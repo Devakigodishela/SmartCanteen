@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Smart Canteen</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="admin-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">SC</span>
+                <span>Canteen Admin</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html" class="active">Dashboard</a>
+                <a href="kitchen-orders.html">Kitchen Order Queue</a>
+                <a href="menu-management.html">Menu & Availability</a>
+                <a href="ingredient-management.html">Ingredients & Prep</a>
+                <a href="waste-management.html">Leftover & Waste</a>
+                <a href="daily-reports.html">Daily Reports</a>
+            </nav>
+            <div style="padding-top:1rem; border-top:1px solid var(--border-color);">
+                <div id="adminNameDisplay" style="font-size:0.88rem; font-weight:600; margin-bottom:0.6rem;"></div>
+                <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="AuthStore.logout('admin-login.html')">Logout</button>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="page-header">
+                <div>
+                    <h1>Operations Dashboard</h1>
+                    <p>Real-time summary of today's orders, sales, kitchen load, and food wastage.</p>
+                </div>
+                <a href="kitchen-orders.html" class="btn btn-primary">Open Kitchen Queue →</a>
+            </div>
+
+            <div id="dashAlert" class="alert"></div>
+            <div id="lowStockBanner" class="alert alert-error" style="display:none;"></div>
+
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Orders Today</div>
+                    <div id="kpiTotalOrders" class="kpi-value kpi-blue">0</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Sales Today</div>
+                    <div id="kpiTotalSales" class="kpi-value kpi-emerald">₹0.00</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Pending Orders</div>
+                    <div id="kpiPendingOrders" class="kpi-value kpi-amber">0</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Ready for Collection</div>
+                    <div id="kpiReadyOrders" class="kpi-value kpi-emerald">0</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Food Wastage</div>
+                    <div id="kpiWastage" class="kpi-value kpi-rose">0 units</div>
+                </div>
+            </section>
+
+            <section class="two-col-grid">
+                <div class="card">
+                    <h3 style="margin-bottom:1rem;">Most Popular Items Today</h3>
+                    <canvas id="popularItemsChart" height="170"></canvas>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom:1rem;">Top Selling Breakdown</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Food Item</th>
+                                    <th>Quantity Sold</th>
+                                    <th>Revenue</th>
+                                </tr>
+                            </thead>
+                            <tbody id="popularItemsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', initAdminDashboard);</script>
+</body>
+</html>

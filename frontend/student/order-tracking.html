@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order | Smart Canteen</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="menu.html" class="brand">
+            <span class="brand-icon">SC</span>
+            <span>Smart Canteen</span>
+        </a>
+        <div class="nav-links">
+            <a href="menu.html">Menu</a>
+            <a href="cart.html">Cart <span class="cart-badge">0</span></a>
+            <a href="order-tracking.html" class="active">Track Order</a>
+            <a href="order-history.html">Order History</a>
+            <span id="studentNameDisplay" style="font-size:0.88rem; color:var(--accent-amber); font-weight:600;"></span>
+            <button class="btn btn-secondary btn-sm" onclick="AuthStore.logout('index.html')">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1>Live Order Status Tracker</h1>
+                <p>Track preparation progress in real time using your order token.</p>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom:1.5rem;">
+            <form id="trackTokenForm" style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                <input type="text" id="tokenSearchInput" class="form-control" style="max-width:320px;" placeholder="Enter Token (e.g., SC-1512-408)" required>
+                <button type="submit" class="btn btn-primary">Track Token</button>
+            </form>
+        </div>
+
+        <div id="trackingAlert" class="alert"></div>
+
+        <div id="trackingResult" style="display:none;">
+            <div class="token-banner">
+                <span style="text-transform:uppercase; font-size:0.8rem; letter-spacing:0.08em; color:var(--text-secondary);">
+                    Collection Token Number
+                </span>
+                <div id="displayTokenNumber" class="token-code">SC-0000-000</div>
+                <p style="font-size:0.9rem; color:var(--text-secondary);">
+                    Pickup Window: <strong id="displayPickupTime" style="color:var(--text-primary);"></strong> •
+                    Placed: <span id="displayOrderTime"></span>
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Preparation Progress</h3>
+                <div id="orderStepper" class="stepper"></div>
+
+                <h4 style="margin: 1.5rem 0 0.75rem; padding-top:1rem; border-top:1px solid var(--border-color);">Ordered Items</h4>
+                <div id="trackedItemsList"></div>
+                <div class="summary-total" style="margin-bottom:0;">
+                    <span>Total Paid / Payable</span>
+                    <span id="displayOrderTotal">₹0.00</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>Smart Canteen • Auto-refreshes every 10 seconds</footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/student.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', initTrackingPage);</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Login | Smart Canteen Admin</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../student/index.html" class="brand">
+            <span class="brand-icon">SC</span>
+            <span>Smart Canteen <small style="color:var(--accent-amber); font-size:0.8rem;">ADMIN</small></span>
+        </a>
+        <div class="nav-links">
+            <a href="../student/index.html">← Student Portal</a>
+        </div>
+    </nav>
+
+    <main class="container" style="max-width:460px; display:flex; align-items:center;">
+        <div class="card" style="width:100%;">
+            <h2 style="margin-bottom:0.35rem;">Canteen Staff Login</h2>
+            <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1.5rem;">
+                Authorized kitchen managers & canteen administrators only.
+            </p>
+
+            <div id="adminLoginAlert" class="alert"></div>
+
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="adminUsername">Admin Username</label>
+                    <input type="text" id="adminUsername" class="form-control" placeholder="admin" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" class="form-control" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Access Admin Dashboard</button>
+                <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.85rem; text-align:center;">
+                    Default Admin: <code>admin</code> / <code>admin123</code>
+                </p>
+            </form>
+        </div>
+    </main>
+
+    <footer>Smart Canteen • Kitchen & Operations Management</footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', initAdminLoginPage);</script>
+</body>
+</html>

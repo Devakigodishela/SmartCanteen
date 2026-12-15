@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Smart Canteen</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="menu.html" class="brand">
+            <span class="brand-icon">SC</span>
+            <span>Smart Canteen</span>
+        </a>
+        <div class="nav-links">
+            <a href="menu.html">Menu</a>
+            <a href="cart.html">Cart <span class="cart-badge">0</span></a>
+            <a href="order-tracking.html">Track Order</a>
+            <a href="order-history.html">Order History</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1>Confirm Pre-Order</h1>
+                <p>Your order goes directly to the kitchen queue upon confirmation.</p>
+            </div>
+            <a href="cart.html" class="btn btn-secondary">← Back to Cart</a>
+        </div>
+
+        <div id="checkoutAlert" class="alert"></div>
+
+        <div class="cart-layout">
+            <form id="confirmOrderForm" class="card">
+                <h3 style="margin-bottom:1.1rem;">Pickup Preferences</h3>
+
+                <div class="form-group">
+                    <label>Ordering As</label>
+                    <div style="background:var(--bg-secondary); padding:0.75rem; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
+                        <strong id="checkoutStudentName"></strong>
+                        <span id="checkoutStudentEmail" style="display:block; font-size:0.84rem; color:var(--text-secondary);"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="pickupSlot">Preferred Collection Window</label>
+                    <select id="pickupSlot" class="form-control" required>
+                        <option value="ASAP (15-20 mins)">ASAP (15–20 mins)</option>
+                        <option value="Morning Break (10:30 AM - 11:00 AM)">Morning Break (10:30 AM – 11:00 AM)</option>
+                        <option value="Lunch Slot 1 (12:30 PM - 01:00 PM)">Lunch Slot 1 (12:30 PM – 01:00 PM)</option>
+                        <option value="Lunch Slot 2 (01:00 PM - 01:30 PM)">Lunch Slot 2 (01:00 PM – 01:30 PM)</option>
+                        <option value="Evening Snacks (04:15 PM - 04:45 PM)">Evening Snacks (04:15 PM – 04:45 PM)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="specialNotes">Kitchen Instructions (Optional)</label>
+                    <input type="text" id="specialNotes" class="form-control" maxlength="200" placeholder="e.g., Less spicy, extra chutney...">
+                </div>
+
+                <button type="submit" id="placeOrderBtn" class="btn btn-primary" style="width:100%;">
+                    Confirm & Generate Token
+                </button>
+            </form>
+
+            <div class="card">
+                <h3 style="margin-bottom:1rem;">Final Order Summary</h3>
+                <div id="checkoutItemsList"></div>
+                <div class="summary-total">
+                    <span>Total Amount</span>
+                    <span id="checkoutGrandTotal">₹0.00</span>
+                </div>
+                <p style="font-size:0.82rem; color:var(--text-secondary);">
+                    Pay at the counter or via campus UPI when collecting your token order.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer>Smart Canteen • Campus Meal Pre-Order & Demand Management System</footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/student.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', initCheckoutPage);</script>
+</body>
+</html>

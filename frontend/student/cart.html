@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Smart Canteen</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="menu.html" class="brand">
+            <span class="brand-icon">SC</span>
+            <span>Smart Canteen</span>
+        </a>
+        <div class="nav-links">
+            <a href="menu.html">Menu</a>
+            <a href="cart.html" class="active">Cart <span class="cart-badge">0</span></a>
+            <a href="order-tracking.html">Track Order</a>
+            <a href="order-history.html">Order History</a>
+            <span id="studentNameDisplay" style="font-size:0.88rem; color:var(--accent-amber); font-weight:600;"></span>
+            <button class="btn btn-secondary btn-sm" onclick="AuthStore.logout('index.html')">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1>Shopping Cart</h1>
+                <p>Review item quantities before confirming your pre-order.</p>
+            </div>
+            <a href="menu.html" class="btn btn-secondary">← Continue Browsing</a>
+        </div>
+
+        <div class="cart-layout">
+            <div class="card" id="cartItemsContainer"></div>
+
+            <div class="card">
+                <h3 style="margin-bottom:1.1rem;">Bill Summary</h3>
+                <div class="summary-row">
+                    <span>Items Subtotal</span>
+                    <span id="cartSubtotal">₹0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Campus Convenience Fee</span>
+                    <span style="color:var(--accent-emerald);">FREE</span>
+                </div>
+                <div class="summary-total">
+                    <span>Total Payable</span>
+                    <span id="cartTotal">₹0.00</span>
+                </div>
+                <button id="proceedCheckoutBtn" class="btn btn-primary" style="width:100%;" onclick="window.location.href='checkout.html'">
+                    Proceed to Checkout →
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer>Smart Canteen • Zero Queue Pre-Ordering</footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/student.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', initCartPage);</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order History | Smart Canteen</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="menu.html" class="brand">
+            <span class="brand-icon">SC</span>
+            <span>Smart Canteen</span>
+        </a>
+        <div class="nav-links">
+            <a href="menu.html">Menu</a>
+            <a href="cart.html">Cart <span class="cart-badge">0</span></a>
+            <a href="order-tracking.html">Track Order</a>
+            <a href="order-history.html" class="active">Order History</a>
+            <span id="studentNameDisplay" style="font-size:0.88rem; color:var(--accent-amber); font-weight:600;"></span>
+            <button class="btn btn-secondary btn-sm" onclick="AuthStore.logout('index.html')">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1>My Order History</h1>
+                <p>View all your past and active canteen pre-orders.</p>
+            </div>
+            <a href="menu.html" class="btn btn-primary">+ New Pre-Order</a>
+        </div>
+
+        <div id="historyAlert" class="alert"></div>
+        <div id="historyContainer">
+            <div class="card empty-state">Loading your orders...</div>
+        </div>
+    </main>
+
+    <footer>Smart Canteen • Campus Meal Pre-Order & Demand Management System</footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/student.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', initHistoryPage);</script>
+</body>
+</html>
