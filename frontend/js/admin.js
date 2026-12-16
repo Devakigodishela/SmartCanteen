@@ -18,47 +18,25 @@ function initAdminLoginPage() {
         return;
     }
 
-    const form = document.getElementById('adminLoginForm');
-    if (!form) return;
-
-    form.addEventListener('submit', async (e) => {
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const originalBtnText = submitBtn ? submitBtn.textContent : 'Access Admin Dashboard';
-
-        if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Signing in...';
-        }
-
         try {
             const payload = {
-                username: document.getElementById('adminUsername').value.trim(),
+                username: document.getElementById('adminUsername').value,
                 password: document.getElementById('adminPassword').value
             };
-
             const res = await apiRequest('/auth/admin/login', {
                 method: 'POST',
                 body: JSON.stringify(payload)
             });
-
-            if (res.role !== 'ADMIN') {
-                throw new Error('Access denied: Admin account required.');
-            }
-
             AuthStore.saveSession(res);
             window.location.href = 'admin-dashboard.html';
         } catch (err) {
-            showAlert('adminLoginAlert', err.message || 'Invalid admin username or password.', 'error');
-        } finally {
-            if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.textContent = originalBtnText;
-            }
+            showAlert('adminLoginAlert', err.message, 'error');
         }
     });
 }
+
 // --- 2. Admin Dashboard (admin-dashboard.html) ---
 let popularChartInstance = null;
 
@@ -639,4 +617,4 @@ function exportReportToExcel() {
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, 'Daily Canteen Report');
     XLSX.writeFile(workbook, `SmartCanteen_Report_${currentReportData.date}.xlsx`);
-}
+} what should i change in this  code
