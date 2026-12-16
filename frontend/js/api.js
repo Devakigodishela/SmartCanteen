@@ -45,17 +45,20 @@ const AuthStore = {
     }
 };
 async function apiRequest(endpoint, options = {}) {
-    const isAuthRoute = endpoint.startsWith('/api/auth/');
-    const token = isAuthRoute ? null : AuthStore.getToken();
+    const token = AuthStore.getToken();
+    const headers = {
+        'Content-Type': 'application/json',
+        ...(options.headers || {})
+    };
+
+    if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+    }
 
     const response = await fetch(`${API_BASE_URL}${endpoint}`, {
         ...options,
         headers
     });
-
-    if (response.status === 204) {
-        return null;
-    }
 
     const data = await response.json().catch(() => ({}));
 
